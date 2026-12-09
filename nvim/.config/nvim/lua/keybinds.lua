@@ -67,4 +67,8 @@ end)
 vim.opt.swapfile = false
 
 
-
+-- idk 
+vim.api.nvim_create_user_command('W', 'w', {})
+vim.api.nvim_create_user_command('WQ', 'wq', {})
+vim.api.nvim_create_user_command('Wa', 'wa', {})
+vim.api.nvim_create_user_command('Q', 'q', {})

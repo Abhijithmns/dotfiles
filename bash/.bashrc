@@ -45,3 +45,45 @@ export SDKMAN_DIR="$HOME/.sdkman"
 
 # Added by Antigravity CLI installer
 export PATH="/home/abhijith/.local/bin:$PATH"
+# Emulate an MS-DOS prompt in your Linux shell.
+# Laszlo Szathmary (jabba.laci@gmail.com), 2011
+# Project home page:
+# https://ubuntuincident.wordpress.com/2011/02/08/emulate-the-ms-dos-prompt/
+#
+#
+# Modified by Soldier of Fortran
+#
+# Add to you ~/.bashrc file with: 'source ~/.themes/95/bashrc'
+
+function msdos_pwd
+{
+    local dir="`pwd`"
+
+    echo $dir | tr '/' '\\'
+}
+
+function drive_letter() {
+    # A: and B: are reserved for floppy drives, start at C:
+    defaultletter="C"
+    declare -A driveletters=(["1"]="C" ["2"]="D" ["3"]="E" ["4"]="F" ["5"]="G" ["6"]="H" ["7"]="I" ["8"]="J" ["9"]="K" ["10"]="L" ["11"]="M" ["12"]="N" ["13"]="O" ["14"]="P" ["15"]="Q" ["16"]="R" ["17"]="S" ["18"]="T" ["19"]="U" ["20"]="V" ["21"]="W" ["22"]="X" ["23"]="Y" ["24"]="Z")
+    devs=$(df -x tmpfs -x devtmpfs -x efivarfs --output=source | tail -n+2)
+    thisdev=$(df --output=source .|tail -n+2)
+    if [ -z $thisdev ]; then
+        echo "$defaultletter"
+        return
+    fi
+    drivenum=$(echo "$devs" | grep -Fn "$thisdev" - | cut -d: -f1)
+    if [[ -n $drivenum && -n "${driveletters[$drivenum]}" ]] ; then
+         echo "${driveletters[$drivenum]}"
+    else echo "$defaultletter"
+    fi
+}
+
+export PS1='$(drive_letter):`msdos_pwd`> '
+
+echo 
+echo
+echo "Microsoft(R) Windows 95"
+echo "   (C)Copyright Microsoft Corp 1981-1996."
+echo
+

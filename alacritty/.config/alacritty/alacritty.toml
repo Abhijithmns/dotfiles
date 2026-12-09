@@ -9,7 +9,7 @@ opacity = 0.8
 size = 9
 
 [font.normal]
-family = "Hack"
+family = "Iosevka Term Nerd Font"
 style = "Regular"
 
 [font.bold]

@@ -66,7 +66,7 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 
 
-alias ls='lsd'
+alias ls='eza'
 alias vi='nvim'
 alias mkdir='mkdir -v'
 alias rm='rm -v'
@@ -105,7 +105,3 @@ bindkey "^[[1;5D" backward-word
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
-
-
-# Added by Antigravity CLI installer
-export PATH="/home/abhijith/.local/bin:$PATH"

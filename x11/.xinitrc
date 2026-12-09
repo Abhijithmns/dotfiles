@@ -9,6 +9,7 @@ xrdb -merge ~/.Xresources
 
 export XCURSOR_SIZE=32
 
+
 # restore pywal colors (needed for dunst, etc.)
 . "$HOME/.cache/wal/colors.sh"
 
@@ -23,12 +24,21 @@ picom &
 # restore wallpaper + colors (MUST be backgrounded)
 wal -R &
 polybar &
+#dwmblocks &
 
 ## Network manager and blueman icons
 nm-applet &
 blueman-applet &
+
+# screen shot
+flameshot &
 # window manager
 while type dwm >/dev/null; do
     dwm && continue || break
 done
 
+
+
+is there a reason why dwmblocks isnt starting when i log into dwm 
+
+imma use this btw 
